@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Modifier {{ page.title }} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Modifier {{ page.title }}</h1>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+  <form class="admin-form" method="post">
+    <label>Titre
+      <input name="title" value="{{ page.title }}" required>
+    </label>
+    <label>Résumé
+      <input name="summary" value="{{ page.summary }}">
+    </label>
+    <label>Contenu
+      <textarea name="body" rows="14" required>{{ page.body }}</textarea>
+    </label>
+    <label>Position dans le menu
+      <input type="number" name="position" value="{{ page.position }}" min="0" step="10">
+    </label>
+    <div class="check-row">
+      <label><input type="checkbox" name="is_published" {% if page.is_published %}checked{% endif %}> Publier</label>
+    </div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

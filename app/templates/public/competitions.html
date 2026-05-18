@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Compétitions - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Compétitions</p>
+  <h1>Résultats et événements</h1>
+  <p>{{ page.summary }}</p>
+</section>
+<section class="section-shell">
+  <div class="event-grid">
+    {% for event in events %}
+      <article class="event-card">
+        {% if event.image_filename %}<img src="{{ image_url(event.image_filename) }}" alt="">{% endif %}
+        <div>
+          <h2><a href="{{ url_for('site.competition_event', event_id=event.id) }}">{{ event.title }}</a></h2>
+          <p>{{ event.description[:260] }}{% if event.description|length > 260 %}...{% endif %}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <footer class="page-documents download-panel light-panel document-panel competition-docs">
+    <h2>Documents compétition</h2>
+    <div class="download-list">{% for doc in documents_for('competitions') %}<a href="{{ doc.url }}">{{ doc.title }}</a>{% endfor %}</div>
+  </footer>
+</section>
+{% endblock %}

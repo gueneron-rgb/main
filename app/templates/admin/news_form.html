@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if item %}Modifier{% else %}Nouvelle actualité{% endif %} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>{% if item %}Modifier une actualité{% else %}Nouvelle actualité{% endif %}</h1>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+  <form class="admin-form" method="post" enctype="multipart/form-data">
+    <label>Titre
+      <input name="title" value="{{ item.title if item else '' }}" required>
+    </label>
+    <label>Catégorie
+      <input name="category" value="{{ item.category if item else 'Club' }}" required>
+    </label>
+    <label>Texte
+      <textarea name="body" rows="12" required>{{ item.body if item else '' }}</textarea>
+    </label>
+    <div class="form-grid">
+      <label>Image
+        <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+      </label>
+      <label>Document
+        <input type="file" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx">
+      </label>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" name="is_featured" {% if item and item.is_featured %}checked{% endif %}> Mettre en avant sur l'accueil</label>
+      <label><input type="checkbox" name="is_published" {% if not item or item.is_published %}checked{% endif %}> Publier</label>
+    </div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

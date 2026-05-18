@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un résultat - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading"><div><p class="eyebrow">{{ category.title }}</p><h1>Ajouter un résultat</h1></div><a class="button secondary" href="{{ url_for('site.admin_edit_event', event_id=category.event_id) }}">Retour</a></div>
+  <form class="admin-form" method="post">
+    <div class="form-grid"><label>Nom<input name="last_name" required></label><label>Prénom<input name="first_name" required></label></div>
+    <div class="form-grid"><label>Points<input name="points" required></label><label>Classement<input type="number" name="ranking" min="1" required></label></div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

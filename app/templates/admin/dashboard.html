@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Tableau de bord</h1>
+    </div>
+    <form method="post" action="{{ url_for('site.admin_logout') }}">
+      <button class="button secondary" type="submit">Déconnexion</button>
+    </form>
+  </div>
+
+  <div class="tabs admin-tabs" data-tabs>
+    <div class="tab-list">
+      <button class="tab-button is-active" type="button" data-tab="admin-home">Accueil</button>
+      <button class="tab-button" type="button" data-tab="admin-news">Actualités</button>
+      <button class="tab-button" type="button" data-tab="admin-school">École de tir</button>
+      <button class="tab-button" type="button" data-tab="admin-competitions">Compétitions</button>
+      <button class="tab-button" type="button" data-tab="admin-gallery">Photothèque</button>
+      <button class="tab-button" type="button" data-tab="admin-club">Le club</button>
+      <button class="tab-button" type="button" data-tab="admin-documents">Documents</button>
+    </div>
+
+    <div class="tab-panel is-active" id="admin-home">
+      <div class="admin-panel important-admin-panel embedded-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Accueil</h2>
+            <p>Photo du bandeau et message important affiché en page d'accueil.</p>
+          </div>
+          <a class="button primary" href="{{ url_for('site.admin_home_settings') }}">Modifier la photo</a>
+        </div>
+        {% if featured_news %}
+          <div class="admin-featured-note">
+            <span>{{ featured_news.category }}</span>
+            <strong>{{ featured_news.title }}</strong>
+            <p>{{ featured_news.body }}</p>
+          </div>
+          <a class="button secondary" href="{{ url_for('site.admin_edit_news', news_id=featured_news.id) }}">Modifier le message important</a>
+        {% else %}
+          <a class="button secondary" href="{{ url_for('site.admin_create_news') }}">Créer un message important</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="tab-panel" id="admin-news">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <h2>Actualités</h2>
+          <a class="button primary" href="{{ url_for('site.admin_create_news') }}">Nouvelle actualité</a>
+        </div>
+        <div class="admin-list">
+          {% for item in news_items %}
+            <a href="{{ url_for('site.admin_edit_news', news_id=item.id) }}">
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.category }}{% if item.is_featured %} · accueil{% endif %}{% if not item.is_published %} · brouillon{% endif %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="admin-school">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>École de tir</h2>
+            <p>Horaires, période des cours et encadrants affichés sur la page publique.</p>
+          </div>
+          <a class="button primary" href="{{ url_for('site.admin_school_settings') }}">Modifier</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="admin-competitions">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <h2>Compétitions</h2>
+          <a class="button primary" href="{{ url_for('site.admin_create_event') }}">Nouvel événement</a>
+        </div>
+        <div class="admin-list">
+          {% for event in events %}
+            <a href="{{ url_for('site.admin_edit_event', event_id=event.id) }}">
+              <strong>{{ event.title }}</strong>
+              <span>{% if event.is_published %}Publié{% else %}Brouillon{% endif %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="admin-gallery">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Photothèque</h2>
+            <p>Ajout et suppression des photos par album.</p>
+          </div>
+          <a class="button primary" href="{{ url_for('site.admin_gallery') }}">Gérer les albums</a>
+        </div>
+        <div class="admin-list">
+          {% for album in albums %}
+            <a href="{{ url_for('site.admin_gallery') }}#album-{{ album.prefix }}">
+              <strong>{{ album.title }}</strong>
+              <span>{{ album.images|length }} photo(s)</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="admin-club">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <h2>Le club</h2>
+          <a class="button primary" href="{{ url_for('site.admin_create_member') }}">Ajouter un membre</a>
+        </div>
+        <div class="admin-list">
+          {% for member in members %}
+            <a href="{{ url_for('site.admin_edit_member', member_id=member.id) }}">
+              <strong>{{ member.name }}</strong>
+              <span>{{ member.role }} · {{ member.group_name }}{% if not member.is_active %} · masqué{% endif %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="admin-documents">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Documents téléchargeables</h2>
+            <p>Liens affichés dans les encarts « Documents » de chaque page publique.</p>
+          </div>
+          <a class="button primary" href="{{ url_for('site.admin_documents') }}">Gérer les documents</a>
+        </div>
+        <div class="admin-list">
+          {% for key, label in document_sections %}
+            <a href="{{ url_for('site.admin_documents', section=key) }}">
+              <strong>{{ label }}</strong>
+              <span>{{ document_counts.get(key, 0) }} document(s)</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

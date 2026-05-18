@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Contact - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Nous trouver</p>
+  <h1>Contact</h1>
+  <p>Pour toute question, contactez le club par courriel ou téléphone.</p>
+</section>
+<section class="contact-layout">
+  <div class="contact-card">
+    <h2>Coordonnées</h2>
+    <p><strong>Adresse</strong><br>{{ settings.address }}</p>
+    <p><strong>Téléphone</strong><br><a href="tel:{{ settings.phone|replace(' ', '') }}">{{ settings.phone }}</a></p>
+    <p><strong>Courriel</strong><br><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+  </div>
+  <div class="map-panel">
+    <iframe title="Carte du club" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=19%20rue%20du%20Chemin%20Vert%2078610%20Le%20Perray-en-Yvelines&output=embed"></iframe>
+  </div>
+</section>
+{% endblock %}

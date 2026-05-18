@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Documents - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Documents téléchargeables</h1>
+      <p>Gérez les liens affichés dans les encarts « Documents » de chaque page publique.</p>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+
+  <div class="tabs admin-tabs" data-tabs>
+    <div class="tab-list" role="tablist">
+      {% for key, label in sections %}
+        <a class="tab-button {% if key == selected %}is-active{% endif %}" href="{{ url_for('site.admin_documents', section=key) }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="tab-panel is-active">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <h2>{{ documents|length }} document(s) — {{ (sections|selectattr('0','equalto',selected)|list)[0][1] }}</h2>
+        </div>
+        {% if documents %}
+          <div class="admin-document-list">
+            {% for doc in documents %}
+              <form class="admin-document-row" method="post" action="{{ url_for('site.admin_documents') }}">
+                <input type="hidden" name="section" value="{{ selected }}">
+                <input type="hidden" name="document_id" value="{{ doc.id }}">
+                <label class="grow">Titre
+                  <input name="title" value="{{ doc.title }}" required>
+                </label>
+                <label class="grow">URL
+                  <input name="url" type="url" value="{{ doc.url }}" required>
+                </label>
+                <label class="narrow">Ordre
+                  <input name="display_order" type="number" value="{{ doc.display_order }}" min="0">
+                </label>
+                <div class="admin-document-actions">
+                  <button class="button primary" type="submit" name="action" value="update">Enregistrer</button>
+                  <button class="button danger" type="submit" name="action" value="delete" onclick="return confirm('Supprimer ce document ?');">Supprimer</button>
+                </div>
+              </form>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">Aucun document pour cette section. Ajoutez-en un ci-dessous.</p>
+        {% endif %}
+      </div>
+
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <h2>Ajouter un document</h2>
+        </div>
+        <form class="admin-form" method="post" action="{{ url_for('site.admin_documents') }}">
+          <input type="hidden" name="section" value="{{ selected }}">
+          <input type="hidden" name="action" value="create">
+          <label>Titre affiché
+            <input name="title" required placeholder="Ex. : Règlement intérieur 2026">
+          </label>
+          <label>URL du document
+            <input name="url" type="url" required placeholder="https://...">
+          </label>
+          <label>Ordre d'affichage
+            <input name="display_order" type="number" value="100" min="0">
+          </label>
+          <button class="button primary" type="submit">Ajouter</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

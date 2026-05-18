@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ settings.intro }}">
+  <title>{% block title %}{{ settings.site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body {% if settings.page_hero_emblem_filename %}style="--page-emblem: url('{{ image_url(settings.page_hero_emblem_filename) }}');"{% endif %}>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('site.home') }}" aria-label="Accueil">
+      <img class="brand-logo" src="{{ url_for('static', filename='img/club-logo.png') }}" alt="Logo L'Espérance du Perray">
+      <span><strong>{{ settings.site_name }}</strong><small>{{ settings.headline }}</small></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Ouvrir le menu">Menu</button>
+    <nav class="main-nav" data-nav>
+      <a class="{% if request.endpoint == 'site.home' %}nav-highlight{% endif %}" href="{{ url_for('site.home') }}">Accueil</a>
+      {% for item in navigation %}
+        <a class="{% if request.endpoint == 'site.page_detail' and request.view_args and request.view_args.get('slug') == item.slug %}nav-highlight{% endif %}" href="{{ url_for('site.page_detail', slug=item.slug) }}">{{ item.title }}</a>
+      {% endfor %}
+      <a class="{% if request.endpoint == 'site.gallery' %}nav-highlight{% endif %}" href="{{ url_for('site.gallery') }}">Photothèque</a>
+      <a class="{% if request.endpoint in ['site.news_list', 'site.news_detail'] %}nav-highlight{% endif %}" href="{{ url_for('site.news_list') }}">Actualités</a>
+      <a class="{% if request.endpoint == 'site.contact' %}nav-highlight{% endif %}" href="{{ url_for('site.contact') }}">Contact</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}
+          <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>{{ settings.site_name }}</strong>
+      <p>{{ settings.address }}</p>
+    </div>
+    <div>
+      <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+      <a href="tel:{{ settings.phone|replace(' ', '') }}">{{ settings.phone }}</a>
+      <a href="{{ url_for('site.admin_dashboard') }}">Administration</a>
+    </div>
+  </footer>
+  <dialog class="zoom-lightbox" data-zoom-lightbox>
+    <div class="zoom-lightbox-inner">
+      <button class="zoom-lightbox-close" type="button" data-zoom-close aria-label="Fermer">Fermer ✕</button>
+      <img data-zoom-image alt="">
+    </div>
+  </dialog>
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>

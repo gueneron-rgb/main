@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Administration - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-auth">
+  <form method="post" class="admin-form narrow">
+    <h1>Administration</h1>
+    <label>Identifiant
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>Mot de passe
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button class="button primary" type="submit">Se connecter</button>
+  </form>
+</section>
+{% endblock %}

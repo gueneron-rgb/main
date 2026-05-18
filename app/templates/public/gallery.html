@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Photothèque - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Photothèque</p>
+  <h1>Albums du club</h1>
+  <p>Parcourez les moments du club par événement, discipline et saison.</p>
+</section>
+<section class="section-shell">
+  <div class="album-reader-stack">
+    {% for album in albums %}
+      <article class="album-reader" data-gallery-album>
+        <div class="album-reader-main">
+          <button type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+          <img data-gallery-main src="{{ url_for('static', filename='img/' ~ album.images[0]) }}" alt="{{ album.title }}">
+          <button type="button" data-gallery-next aria-label="Photo suivante">›</button>
+          <button class="album-reader-expand" type="button" data-gallery-open aria-label="Agrandir la liseuse">Agrandir</button>
+          <div class="album-reader-caption"><strong data-gallery-title>{{ album.title }}</strong><span data-gallery-count>1 / {{ album.images|length }}</span></div>
+        </div>
+        <div class="album-reader-side">
+          <p class="eyebrow">{{ album.date_label }}</p>
+          <h2>{{ album.title }}</h2>
+          <p>{{ album.images|length }} photos dans le site.</p>
+          <div class="album-thumb-strip">
+            {% for image in album.images[:12] %}
+              <button type="button" class="gallery-thumb" data-gallery-image="{{ url_for('static', filename='img/' ~ image) }}">
+                <img src="{{ url_for('static', filename='img/' ~ image) }}" alt="{{ album.title }}">
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+        {% for image in album.images %}<span class="gallery-album-image" data-src="{{ url_for('static', filename='img/' ~ image) }}" data-title="{{ album.title }}"></span>{% endfor %}
+      </article>
+    {% endfor %}
+  </div>
+  <nav class="pagination" aria-label="Pagination photothèque">
+    {% if current_page > 1 %}<a class="button secondary" href="{{ url_for('site.gallery', page=current_page - 1) }}">Page précédente</a>{% endif %}
+    <span>Page {{ current_page }} / {{ total_pages }}</span>
+    {% if current_page < total_pages %}<a class="button primary" href="{{ url_for('site.gallery', page=current_page + 1) }}">Page suivante</a>{% endif %}
+  </nav>
+</section>
+<dialog class="gallery-lightbox" data-gallery-lightbox>
+  <div class="gallery-lightbox-inner">
+    <button class="gallery-lightbox-close" type="button" data-gallery-close aria-label="Fermer">Fermer</button>
+    <button type="button" data-lightbox-prev aria-label="Photo précédente">‹</button>
+    <img data-lightbox-image alt="">
+    <button type="button" data-lightbox-next aria-label="Photo suivante">›</button>
+    <div class="gallery-lightbox-caption"><strong data-lightbox-title></strong><span data-lightbox-count></span></div>
+  </div>
+</dialog>
+{% endblock %}

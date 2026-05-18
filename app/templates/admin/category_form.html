@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{% if category %}Modifier catégorie{% else %}Nouvelle catégorie{% endif %} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading"><div><p class="eyebrow">Administration</p><h1>{% if category %}Modifier catégorie{% else %}Nouvelle catégorie{% endif %}</h1></div><a class="button secondary" href="{{ url_for('site.admin_edit_event', event_id=event_id) }}">Retour</a></div>
+  <form class="admin-form" method="post" enctype="multipart/form-data">
+    <label>Titre<input name="title" value="{{ category.title if category else '' }}" required></label>
+    <label>Descriptif<textarea name="description" rows="5">{{ category.description if category else '' }}</textarea></label>
+    <div class="form-grid"><label>Photo du podium<input type="file" name="podium_image" accept=".jpg,.jpeg,.png,.webp"></label><label>Ordre<input type="number" name="display_order" value="{{ category.display_order if category else 100 }}" min="0" step="10"></label></div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Bureau - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact board-hero">
+  <p class="eyebrow">Gouvernance</p>
+  <h1>Bureau et conseil d'administration</h1>
+  <p>Une équipe bénévole engagée pour l'accueil, la sécurité, la formation et la vie sportive du club.</p>
+</section>
+
+<section class="org-shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Organigramme</p>
+      <h2>Le bureau</h2>
+    </div>
+  </div>
+
+  {% set president = leadership[0] if leadership else none %}
+  {% if president %}
+    <div class="org-top">
+      <article class="org-card president">
+        {% if president.photo_filename %}<img class="member-photo" src="{{ image_url(president.photo_filename) }}" alt="{{ president.name }}">{% endif %}
+        <span>{{ president.role }}</span>
+        <h3>{{ president.name }}</h3>
+        {% if president.email %}<a href="mailto:{{ president.email }}">{{ president.email }}</a>{% endif %}
+      </article>
+    </div>
+  {% endif %}
+
+  <div class="org-connector"></div>
+
+  <div class="org-grid leadership">
+    {% for member in leadership[1:] %}
+      <article class="org-card">
+        {% if member.photo_filename %}<img class="member-photo" src="{{ image_url(member.photo_filename) }}" alt="{{ member.name }}">{% endif %}
+        <span>{{ member.role }}</span>
+        <h3>{{ member.name }}</h3>
+        {% if member.email %}<a href="mailto:{{ member.email }}">{{ member.email }}</a>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="section-heading board-section-heading">
+    <div>
+      <p class="eyebrow">Conseil d'administration</p>
+      <h2>Membres du CA</h2>
+    </div>
+  </div>
+
+  <div class="org-grid members">
+    {% for member in board_members %}
+      <article class="org-card compact-card">
+        {% if member.photo_filename %}<img class="member-photo" src="{{ image_url(member.photo_filename) }}" alt="{{ member.name }}">{% endif %}
+        <span>{{ member.role }}</span>
+        <h3>{{ member.name }}</h3>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

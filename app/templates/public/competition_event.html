@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<article class="content-shell competition-detail">
+  <a class="back-link" href="{{ url_for('site.page_detail', slug='competitions') }}">Retour aux compétitions</a>
+  <p class="eyebrow">Compétition</p>
+  <h1>{{ event.title }}</h1>
+  {% if event.image_filename %}<img class="article-image competition-main-image" src="{{ image_url(event.image_filename) }}" alt="">{% endif %}
+  <div class="prose"><p>{{ event.description }}</p></div>
+  {% if event.document_filename %}<a class="button secondary" href="{{ url_for('static', filename='uploads/' ~ event.document_filename) }}">Télécharger le document</a>{% endif %}
+  <section class="event-carousel" data-carousel>
+    <div class="carousel-heading">
+      <div><p class="eyebrow">Photos par catégorie</p><h2>Parcourir l'événement</h2></div>
+      <div class="carousel-actions"><button type="button" data-carousel-prev aria-label="Photo précédente">‹</button><button type="button" data-carousel-next aria-label="Photo suivante">›</button></div>
+    </div>
+    <div class="carousel-track" data-carousel-track>
+      {% for card in category_cards %}
+        <a class="carousel-card" href="#category-{{ card.id }}">
+          <img src="{{ image_url(card.image) }}" alt="{{ card.title }}">
+          <strong>{{ card.title }}</strong>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="category-stack">
+    {% for category in categories %}
+      <section class="category-panel" id="category-{{ category.id }}">
+        <div class="category-heading">
+          <div><p class="eyebrow">Catégorie</p><h2>{{ category.title }}</h2><p>{{ category.description }}</p></div>
+          <img src="{{ image_url(category_image(category)) }}" alt="{{ category.title }}">
+        </div>
+        <table class="result-table">
+          <thead><tr><th>Classement</th><th>Nom</th><th>Prénom</th><th>Points</th></tr></thead>
+          <tbody>
+            {% for row in results[category.id] %}<tr><td>{{ row.ranking }}</td><td>{{ row.last_name }}</td><td>{{ row.first_name }}</td><td>{{ row.points }}</td></tr>{% else %}<tr><td colspan="4">Résultats à compléter.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </section>
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}

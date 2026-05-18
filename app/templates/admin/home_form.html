@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Accueil - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Accueil</h1>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+  <form class="admin-form" method="post" enctype="multipart/form-data">
+    {% if home_settings.home_hero_image_filename %}
+      <div>
+        <p class="eyebrow">Image actuelle</p>
+        <img class="admin-hero-preview" src="{{ image_url(home_settings.home_hero_image_filename) }}" alt="Image actuelle de l'accueil">
+      </div>
+    {% endif %}
+    <label>Nouvelle photo d'accueil
+      <input type="file" name="home_hero_image" accept=".jpg,.jpeg,.png,.webp">
+    </label>
+    <label>Actualité mise en avant
+      <select name="featured_news_id">
+        <option value="">Aucune actualité mise en avant</option>
+        {% for item in news_items %}
+          <option value="{{ item.id }}" {% if item.is_featured %}selected{% endif %}>{{ item.title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if home_settings.page_hero_emblem_filename %}
+      <div>
+        <p class="eyebrow">Emblème actuel des bandeaux</p>
+        <img class="admin-emblem-preview" src="{{ image_url(home_settings.page_hero_emblem_filename) }}" alt="Emblème actuel des bandeaux">
+      </div>
+    {% endif %}
+    <label>Emblème des bandeaux de pages
+      <input type="file" name="page_hero_emblem_image" accept=".jpg,.jpeg,.png,.webp">
+    </label>
+    <div class="form-grid">
+      <label>Cadrage
+        <select name="home_hero_position">
+          {% set current_position = home_settings.home_hero_position or 'center center' %}
+          {% for value, label in [('center center', 'Centre'), ('center top', 'Haut'), ('center bottom', 'Bas'), ('left center', 'Gauche'), ('right center', 'Droite')] %}
+            <option value="{{ value }}" {% if current_position == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Ajustement
+        <select name="home_hero_fit">
+          {% set current_fit = home_settings.home_hero_fit or 'cover' %}
+          <option value="cover" {% if current_fit == 'cover' %}selected{% endif %}>Remplir le bandeau</option>
+          <option value="contain" {% if current_fit == 'contain' %}selected{% endif %}>Voir l'image entière</option>
+        </select>
+      </label>
+    </div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

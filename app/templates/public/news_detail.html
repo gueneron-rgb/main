@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<article class="content-shell article-detail">
+  <a class="back-link" href="{{ url_for('site.news_list') }}">Retour aux actualités</a>
+  <p class="eyebrow">{{ item.category }}</p>
+  <h1>{{ item.title }}</h1>
+  {% if item.image_filename %}<img class="article-image" src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="">{% endif %}
+  <div class="prose">
+    {% for paragraph in item.body.split('\n') %}
+      {% if paragraph.strip() %}<p>{{ paragraph }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% if item.document_filename %}
+    <a class="button secondary" href="{{ url_for('static', filename='uploads/' ~ item.document_filename) }}">Télécharger le document</a>
+  {% endif %}
+</article>
+{% endblock %}

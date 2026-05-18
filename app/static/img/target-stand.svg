@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Indoor shooting range target</title>
+  <desc id="desc">Stylized shooting range lane with a paper target.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#17352f"/>
+      <stop offset="1" stop-color="#071d1a"/>
+    </linearGradient>
+    <linearGradient id="lane" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#d8ded7"/>
+      <stop offset="1" stop-color="#8d9a92"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#wall)"/>
+  <path d="M0 760 440 210h320l440 550Z" fill="url(#lane)" opacity="0.94"/>
+  <path d="M580 210 438 760" stroke="#eef2ed" stroke-width="6" opacity="0.65"/>
+  <path d="M620 210 762 760" stroke="#eef2ed" stroke-width="6" opacity="0.65"/>
+  <path d="M600 112v118" stroke="#c49a3a" stroke-width="8" stroke-linecap="round"/>
+  <rect x="452" y="230" width="296" height="296" rx="8" fill="#f8faf7"/>
+  <circle cx="600" cy="378" r="106" fill="#d8e2dc"/>
+  <circle cx="600" cy="378" r="82" fill="#fafafa" stroke="#17201d" stroke-width="8"/>
+  <circle cx="600" cy="378" r="58" fill="#cfd8d1" stroke="#17201d" stroke-width="7"/>
+  <circle cx="600" cy="378" r="34" fill="#fafafa" stroke="#17201d" stroke-width="7"/>
+  <circle cx="600" cy="378" r="12" fill="#b4232f"/>
+  <rect x="0" y="650" width="1200" height="110" fill="#10241f" opacity="0.45"/>
+  <path d="M160 650h880" stroke="#c49a3a" stroke-width="5" opacity="0.6"/>
+</svg>

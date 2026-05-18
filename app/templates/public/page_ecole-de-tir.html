@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}École de tir - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Formation jeunes</p>
+  <h1>École de tir</h1>
+  <p>{{ page.summary }}</p>
+</section>
+<section class="content-shell split-page">
+  <div class="info-grid compact-info">
+    <article><h2>Organisation</h2><ul><li>{{ settings.school_schedule }}</li><li>Début des cours : {{ settings.school_start_date }}</li><li>Fin des cours : {{ settings.school_end_date }}</li><li>Encadrants : {{ settings.school_instructors }}</li></ul></article>
+    <article><h2>Objectifs</h2><ul><li>Découvrir la carabine, le pistolet et les règles de sécurité.</li><li>Acquérir les premières bases techniques.</li><li>Évaluer la progression théorique et pratique.</li></ul></article>
+  </div>
+  <div class="school-highlight">
+    <figure><img src="{{ url_for('static', filename='img/cibles-couleurs.svg') }}" alt="Progression Cibles Couleurs"></figure>
+    <div>
+      <p class="eyebrow">Cibles Couleurs</p>
+      <h2>Une progression visuelle, simple et motivante</h2>
+      <p>La méthode FFTir accompagne les jeunes tireurs de la découverte des consignes jusqu'au perfectionnement. Chaque couleur valide une étape technique, pratique et théorique.</p>
+      <div class="color-steps compact-colors">
+        <article><strong>Blanche</strong><span>Sécurité</span></article>
+        <article><strong>Jaune</strong><span>Bases</span></article>
+        <article><strong>Orange</strong><span>Autonomie</span></article>
+        <article><strong>Verte</strong><span>Régularité</span></article>
+        <article><strong>Bleue</strong><span>Analyse</span></article>
+        <article><strong>Marron</strong><span>Transfert</span></article>
+        <article><strong>Arc-en-ciel</strong><span>Perfectionnement</span></article>
+      </div>
+    </div>
+  </div>
+  <div class="download-panel light-panel document-panel">
+    <h2>Documents à télécharger</h2>
+    <div class="download-list">
+      {% for doc in documents_for('ecole-de-tir') %}<a href="{{ doc.url }}">{{ doc.title }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

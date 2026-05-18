@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <p class="eyebrow">Erreur 404</p>
+  <h1>Page introuvable</h1>
+  <p>La page demandée n'existe pas ou n'est plus publiée.</p>
+  <a class="button primary" href="{{ url_for('site.home') }}">Retour à l'accueil</a>
+</section>
+{% endblock %}

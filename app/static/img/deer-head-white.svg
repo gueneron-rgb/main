@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-label="Tete de cerf blanche stylisee">
+  <g fill="#ffffff">
+    <path d="M180 286 129 218 138 139 180 98 222 139 231 218 180 286Z"/>
+    <path d="M139 145 97 109 60 42 96 62 116 16 131 82 158 110Z"/>
+    <path d="M221 145 263 109 300 42 264 62 244 16 229 82 202 110Z"/>
+    <path d="M99 109 45 98 12 54 67 69Z"/>
+    <path d="M261 109 315 98 348 54 293 69Z"/>
+    <path d="M75 93 39 137 33 190 79 154Z" opacity="0.94"/>
+    <path d="M285 93 321 137 327 190 281 154Z" opacity="0.94"/>
+    <path d="M116 64 95 31 74 8 84 52Z"/>
+    <path d="M244 64 265 31 286 8 276 52Z"/>
+    <path d="M125 194 160 179 154 206 124 215Z" fill="#102421" opacity="0.58"/>
+    <path d="M235 194 200 179 206 206 236 215Z" fill="#102421" opacity="0.58"/>
+    <path d="M180 199 151 234 180 263 209 234Z" fill="#102421" opacity="0.7"/>
+    <path d="M144 232 180 282 216 232 201 274 180 299 159 274Z" opacity="0.68"/>
+  </g>
+  <path d="M91 257h178" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+</svg>

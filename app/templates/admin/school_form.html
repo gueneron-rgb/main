@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}École de tir - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>École de tir</h1>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+  <form class="admin-form" method="post">
+    <label>Jour et horaires
+      <textarea name="school_schedule" rows="3" required>{{ school_settings.school_schedule }}</textarea>
+    </label>
+    <div class="form-grid">
+      <label>Date de début des cours
+        <input name="school_start_date" value="{{ school_settings.school_start_date }}" required>
+      </label>
+      <label>Date de fin des cours
+        <input name="school_end_date" value="{{ school_settings.school_end_date }}" required>
+      </label>
+    </div>
+    <label>Encadrants
+      <input name="school_instructors" value="{{ school_settings.school_instructors }}" required>
+    </label>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{% if member %}Modifier un membre{% else %}Ajouter un membre{% endif %} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>{% if member %}Modifier un membre{% else %}Ajouter un membre{% endif %}</h1>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+  <form class="admin-form" method="post" enctype="multipart/form-data">
+    <div class="form-grid">
+      <label>Nom
+        <input name="name" value="{{ member.name if member else '' }}" required>
+      </label>
+      <label>Fonction
+        <input name="role" value="{{ member.role if member else '' }}" placeholder="Président, Trésorière, Membre CA..." required>
+      </label>
+    </div>
+    <div class="form-grid">
+      <label>Groupe
+        <select name="group_name">
+          {% set selected_group = member.group_name if member else 'Conseil d\'administration' %}
+          <option value="Bureau" {% if selected_group == 'Bureau' %}selected{% endif %}>Bureau</option>
+          <option value="Conseil d'administration" {% if selected_group == "Conseil d'administration" %}selected{% endif %}>Conseil d'administration</option>
+        </select>
+      </label>
+      <label>Ordre d'affichage
+        <input type="number" name="display_order" value="{{ member.display_order if member else 100 }}" min="0" step="10">
+      </label>
+    </div>
+    <div class="form-grid">
+      <label>E-mail optionnel
+        <input type="email" name="email" value="{{ member.email if member else '' }}">
+      </label>
+      <label>Téléphone optionnel
+        <input name="phone" value="{{ member.phone if member else '' }}">
+      </label>
+    </div>
+    <label>Photo
+      <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp">
+    </label>
+    {% if member and member.photo_filename %}
+      <img class="admin-preview" src="{{ image_url(member.photo_filename) }}" alt="{{ member.name }}">
+    {% endif %}
+    <div class="check-row">
+      <label><input type="checkbox" name="is_active" {% if not member or member.is_active %}checked{% endif %}> Afficher sur le site</label>
+    </div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

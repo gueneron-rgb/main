@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Actualités - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Vie du club</p>
+  <h1>Actualités</h1>
+  <p>Résultats, informations pratiques, événements et annonces importantes.</p>
+</section>
+<section class="section-shell">
+  {% if featured %}
+    <article class="featured-news-card">
+      <span>Mis en avant</span>
+      <div>
+        <h2><a href="{{ url_for('site.news_detail', news_id=featured.id) }}">{{ featured.title }}</a></h2>
+        <p>{{ featured.body }}</p>
+      </div>
+    </article>
+  {% endif %}
+  <div class="news-grid wide">
+    {% for item in news_items %}
+      {% if not featured or item.id != featured.id %}
+      <article class="news-card">
+        {% if item.image_filename %}<img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="">{% endif %}
+        <span>{% if item.is_featured %}Mis en avant · {% endif %}{{ item.category }}</span>
+        <h2><a href="{{ url_for('site.news_detail', news_id=item.id) }}">{{ item.title }}</a></h2>
+        <p>{{ item.body[:220] }}{% if item.body|length > 220 %}...{% endif %}</p>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

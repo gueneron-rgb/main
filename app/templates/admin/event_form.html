@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if event %}Modifier événement{% else %}Nouvel événement{% endif %} - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading"><div><p class="eyebrow">Administration</p><h1>{% if event %}Modifier événement{% else %}Nouvel événement{% endif %}</h1></div><a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a></div>
+  <form class="admin-form" method="post" enctype="multipart/form-data">
+    <label>Titre<input name="title" value="{{ event.title if event else '' }}" required></label>
+    <label>Descriptif<textarea name="description" rows="8" required>{{ event.description if event else '' }}</textarea></label>
+    <div class="form-grid"><label>Document PDF<input type="file" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx"></label><label>Image de couverture<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label></div>
+    <div class="check-row"><label><input type="checkbox" name="is_published" {% if not event or event.is_published %}checked{% endif %}> Publier</label></div>
+    <button class="button primary" type="submit">Enregistrer</button>
+  </form>
+  {% if event %}
+    <div class="admin-panel spaced-panel">
+      <div class="panel-heading"><h2>Catégories</h2><a class="button primary" href="{{ url_for('site.admin_create_category', event_id=event.id) }}">Ajouter une catégorie</a></div>
+      <div class="admin-list">
+        {% for category in categories %}
+          <a href="{{ url_for('site.admin_edit_category', category_id=category.id) }}"><strong>{{ category.title }}</strong><span>{{ results[category.id]|length }} résultat(s)</span></a>
+          <a class="sub-action" href="{{ url_for('site.admin_create_result', category_id=category.id) }}">Ajouter un résultat à {{ category.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

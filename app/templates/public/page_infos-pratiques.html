@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Infos pratiques - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Infos pratiques</p>
+  <h1>Documents, sécurité et démarches</h1>
+  <p>{{ page.summary }}</p>
+</section>
+<section class="content-shell split-page">
+  <section class="notice-band inline-notice">
+    <span>Attention</span>
+    <strong>Inscriptions 2025/2026 closes</strong>
+    <p>Le club ne prend plus de nouvelles inscriptions pour la saison 2025/2026.</p>
+  </section>
+
+  <div class="info-grid">
+    <article>
+      <h2>Inscriptions</h2>
+      <p>Toute nouvelle demande d'adhésion doit être faite avec le formulaire, le certificat médical, le règlement de la cotisation, une copie de pièce d'identité en cours de validité et un justificatif de domicile de moins de 3 mois.</p>
+      <p>Le modèle de certificat médical fourni par la FFTir est obligatoire.</p>
+    </article>
+    <article>
+      <h2>Gare au plomb</h2>
+      <p>Quelques informations pratiques concernent les risques liés au plomb et les bons réflexes à adopter.</p>
+      <ul><li>Lavez vos mains au savon après chaque séance de tir.</li><li>Évitez de manger ou boire sur le pas de tir.</li><li>Gardez les zones de tir propres et respectez les consignes affichées.</li></ul>
+    </article>
+  </div>
+
+  <section class="security-section">
+    <h2>Règles fondamentales de sécurité</h2>
+    <div class="info-grid">
+      <article><h3>Règles de base</h3><ul><li>Une arme doit toujours être considérée comme chargée et dangereuse.</li><li>Il ne faut jamais faire confiance aux seules sécurités mécaniques de l'arme.</li><li>Une arme ne doit jamais être dirigée vers soi-même ou une autre personne.</li></ul></article>
+      <article><h3>Au pas de tir</h3><ul><li>Le canon doit toujours être dirigé vers les cibles ou la butte de tir.</li><li>Avant tout déplacement en avant du pas de tir, les armes doivent être mises en sécurité.</li><li>Il est interdit de toucher à son arme lorsqu'une personne est aux cibles.</li></ul></article>
+      <article><h3>Transport</h3><ul><li>L'arme doit être désapprovisionnée et transportée dans une mallette.</li><li>Les munitions sont transportées à part.</li><li>Licence, carnet de tir et autorisations doivent accompagner le tireur.</li></ul></article>
+      <article><h3>Incident</h3><ul><li>Arrêter l'action de tir.</li><li>Enlever le doigt de la détente.</li><li>Garder le canon vers la cible, poser l'arme en sécurité et lever la main.</li></ul></article>
+    </div>
+  </section>
+  <footer class="page-documents download-panel light-panel document-panel">
+    <h2>PDF à télécharger</h2>
+    <div class="download-list">
+      {% for doc in documents_for('infos-pratiques') %}<a href="{{ doc.url }}">{{ doc.title }}</a>{% endfor %}
+    </div>
+  </footer>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Accueil - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-media" role="img" aria-label="Stand de tir sportif" style="--hero-image: url('{{ image_url(settings.home_hero_image_filename) }}'); --hero-position: {{ settings.home_hero_position }}; --hero-fit: {{ settings.home_hero_fit }};"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Club de tir sportif</p>
+    <h1>{{ settings.site_name }}</h1>
+    <p>{{ settings.intro }}</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('site.page_detail', slug='infos-pratiques') }}">Infos pratiques</a>
+      <a class="button secondary" href="{{ url_for('site.contact') }}">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+{% if featured %}
+<section class="notice-band notice-band-soft">
+  <span>{{ featured.category }}</span>
+  <div>
+    <strong>{{ featured.title }}</strong>
+    <p>{{ featured.body }}</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section-shell">
+  <div class="section-heading">
+    <p class="eyebrow">Vie du club</p>
+    <h2>Dernières actualités</h2>
+    <a href="{{ url_for('site.news_list') }}">Toutes les actualités</a>
+  </div>
+  <div class="news-grid">
+    {% for item in news_items %}
+      {% if not featured or item.id != featured.id %}
+      <article class="news-card">
+        {% if item.image_filename %}<img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="">{% endif %}
+        <span>{% if item.is_featured %}Mis en avant · {% endif %}{{ item.category }}</span>
+        <h3><a href="{{ url_for('site.news_detail', news_id=item.id) }}">{{ item.title }}</a></h3>
+        <p>{{ item.body[:170] }}{% if item.body|length > 170 %}...{% endif %}</p>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-shell muted">
+  <div class="section-heading">
+    <p class="eyebrow">Repères</p>
+    <h2>Accès rapides</h2>
+  </div>
+  <div class="quick-grid">
+    {% for page in pages %}
+      <a class="quick-link" href="{{ url_for('site.page_detail', slug=page.slug) }}">
+        <strong>{{ page.title }}</strong>
+        <span>{{ page.summary }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

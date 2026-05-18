@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Photothèque - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Photothèque</h1>
+    </div>
+    <a class="button secondary" href="{{ url_for('site.admin_dashboard') }}">Retour</a>
+  </div>
+
+  <div class="tabs admin-tabs" data-tabs>
+    <div class="tab-list">
+      <button class="tab-button is-active" type="button" data-tab="gallery-existing">Albums existants</button>
+      <button class="tab-button" type="button" data-tab="gallery-create">Créer un album</button>
+    </div>
+
+    <div class="tab-panel is-active" id="gallery-existing">
+      <div class="admin-panel embedded-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Albums existants</h2>
+            <p>Sélectionne un album pour ne voir que ses photos.</p>
+          </div>
+        </div>
+        <div class="album-admin-list">
+          {% for album in albums %}
+            <a class="{% if selected_album and selected_album.prefix == album.prefix %}is-active{% endif %}" href="{{ url_for('site.admin_gallery', album=album.prefix) }}">
+              <strong>{{ album.title }}</strong>
+              <span>{{ album.images|length }} photo(s)</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if selected_album %}
+      <article class="admin-panel spaced-panel" id="album-{{ selected_album.prefix }}">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">{{ selected_album.date_label }}</p>
+            <h2>{{ selected_album.title }}</h2>
+          </div>
+          <span class="admin-count">{{ selected_album.images|length }} photo(s)</span>
+        </div>
+
+        <form class="admin-form compact-upload" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="album_prefix" value="{{ selected_album.prefix }}">
+          <label>Photos à ajouter dans cet album
+            <input type="file" name="photos" accept=".jpg,.jpeg,.png,.webp" multiple required>
+          </label>
+          <button class="button primary" type="submit">Ajouter les photos</button>
+        </form>
+
+        <form class="delete-album-form" method="post" action="{{ url_for('site.admin_delete_gallery_album') }}">
+          <input type="hidden" name="album_prefix" value="{{ selected_album.prefix }}">
+          <button class="button secondary danger-button" type="submit">Supprimer cet album et ses photos</button>
+        </form>
+
+        <div class="gallery-admin-grid">
+          {% for image in selected_album.images %}
+            <figure>
+              <img src="{{ image_url(image) }}" alt="{{ selected_album.title }}">
+              <figcaption>{{ image }}</figcaption>
+              <form method="post" action="{{ url_for('site.admin_delete_gallery_image') }}">
+                <input type="hidden" name="album_prefix" value="{{ selected_album.prefix }}">
+                <input type="hidden" name="filename" value="{{ image }}">
+                <button class="button secondary danger-button" type="submit">Supprimer</button>
+              </form>
+            </figure>
+          {% else %}
+            <p class="empty-state">Aucune photo dans cet album.</p>
+          {% endfor %}
+        </div>
+      </article>
+      {% endif %}
+    </div>
+
+    <div class="tab-panel" id="gallery-create">
+      <form class="admin-form" method="post" action="{{ url_for('site.admin_create_gallery_album') }}">
+        <div class="panel-heading">
+          <div>
+            <h2>Créer un album</h2>
+            <p>Ajoute un nouvel événement ou une nouvelle série de photos.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>Nom du nouvel album
+            <input name="title" required>
+          </label>
+          <label>Repère / date
+            <input name="date_label" placeholder="Ex. Saison 2026, Concours, Vie du club">
+          </label>
+        </div>
+        <button class="button primary" type="submit">Créer l'album</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

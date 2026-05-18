@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Le club - {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact slim-hero clean-hero">
+  <p class="eyebrow">Le club</p>
+  <h1>L'Espérance du Perray</h1>
+  <p>{{ page.summary }}</p>
+</section>
+
+<section class="content-shell split-page">
+  <div class="tabs club-tabs" data-tabs>
+    <div class="tab-list" role="tablist">
+      <button class="tab-button is-active" type="button" data-tab="club-general">Général</button>
+      <button class="tab-button" type="button" data-tab="club-org">Organigramme</button>
+    </div>
+    <section class="tab-panel is-active" id="club-general">
+      <div class="info-grid">
+        <article><h2>Association</h2><p>Le club de tir L'Espérance du Perray est une association régie par la loi de 1901 et affiliée à la Fédération Française de Tir.</p><p>Fondée en 1901, elle fait partie des associations actives les plus anciennes du Perray-en-Yvelines.</p></article>
+        <article><h2>Historique</h2><p>L'école de tir pour les jeunes tireurs a été créée en 2000. Le stand actuel a été livré en novembre 2014 pour accompagner le développement du club.</p><p>Le club est agréé Jeunesse et Sports APS 78936 et reconnu d'intérêt général.</p></article>
+      </div>
+    </section>
+    <section class="tab-panel" id="club-org">
+      <div class="section-heading"><div><p class="eyebrow">Organigramme</p><h2>Bureau et conseil d'administration</h2></div></div>
+      {% set president = leadership[0] if leadership else none %}
+      {% if president %}<div class="org-top"><article class="org-card president">{% if president.photo_filename %}<img class="member-photo" src="{{ image_url(president.photo_filename) }}" alt="{{ president.name }}">{% endif %}<span>{{ president.role }}</span><h3>{{ president.name }}</h3></article></div><div class="org-connector"></div>{% endif %}
+      <div class="org-grid leadership">{% for member in leadership[1:] %}<article class="org-card">{% if member.photo_filename %}<img class="member-photo" src="{{ image_url(member.photo_filename) }}" alt="{{ member.name }}">{% endif %}<span>{{ member.role }}</span><h3>{{ member.name }}</h3></article>{% endfor %}</div>
+      <div class="section-heading board-section-heading"><div><p class="eyebrow">Conseil d'administration</p><h2>Membres du CA</h2></div></div>
+      <div class="org-grid members">{% for member in board_members %}<article class="org-card compact-card">{% if member.photo_filename %}<img class="member-photo" src="{{ image_url(member.photo_filename) }}" alt="{{ member.name }}">{% endif %}<span>{{ member.role }}</span><h3>{{ member.name }}</h3></article>{% endfor %}</div>
+    </section>
+  </div>
+  <footer class="page-documents download-panel light-panel document-panel">
+    <h2>Documents du club</h2>
+    <div class="download-list">{% for doc in documents_for('le-club') %}<a href="{{ doc.url }}">{{ doc.title }}</a>{% endfor %}</div>
+  </footer>
+</section>
+{% endblock %}
